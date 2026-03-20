@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Relevé de chantier ECE</title>
+  <meta name="theme-color" content="#0f172a" />
+  <style>
+    :root{
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --line:#dbe4ef;
+      --brand:#0f172a;
+      --accent:#1d4ed8;
+      --ok:#166534;
+      --danger:#b91c1c;
+      --shadow:0 10px 30px rgba(15,23,42,.08);
+      --radius:18px;
+    }
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--ink);
+    }
+    .wrap{max-width:820px;margin:0 auto;padding:18px 14px 48px}
+    .hero{
+      background:linear-gradient(135deg,#0f172a,#1e293b 60%,#1d4ed8);
+      color:#fff;
+      border-radius:24px;
+      padding:22px 18px;
+      box-shadow:var(--shadow);
+      margin-bottom:16px;
+    }
+    .hero h1{margin:0 0 6px;font-size:1.45rem}
+    .hero p{margin:0;color:rgba(255,255,255,.85);font-size:.96rem;line-height:1.4}
+    .grid{display:grid;gap:14px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:15px;
+      box-shadow:var(--shadow);
+    }
+    .section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+    .section-title h2{font-size:1.02rem;margin:0}
+    .sub{color:var(--muted);font-size:.9rem}
+    label{display:block;font-size:.88rem;color:#334155;margin-bottom:6px;font-weight:600}
+    input, select, button, textarea{
+      font:inherit;
+    }
+    input, select, textarea{
+      width:100%;
+      border:1px solid #cbd5e1;
+      background:#fff;
+      color:var(--ink);
+      border-radius:14px;
+      padding:14px 12px;
+      min-height:50px;
+      outline:none;
+    }
+    input:focus, select:focus, textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(29,78,216,.12)}
+    .row{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:700px){.row.two{grid-template-columns:1fr 1fr}.row.three{grid-template-columns:1fr 1fr 1fr}}
+    .btn{
+      border:none;
+      border-radius:14px;
+      padding:14px 14px;
+      min-height:50px;
+      background:var(--brand);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .btn.secondary{background:#e2e8f0;color:#0f172a}
+    .btn.accent{background:var(--accent)}
+    .btn.danger{background:var(--danger)}
+    .btn.ok{background:var(--ok)}
+    .btn.small{padding:10px 12px;min-height:auto;border-radius:12px;font-size:.92rem}
+    .chips{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      background:#eff6ff;
+      color:#1e3a8a;
+      padding:8px 11px;
+      border-radius:999px;
+      font-size:.85rem;
+      border:1px solid #bfdbfe;
+    }
+    .list{display:grid;gap:10px}
+    .item{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:#fcfdff;
+    }
+    .item-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+    .item strong{font-size:.98rem}
+    .muted{color:var(--muted)}
+    .right{text-align:right}
+    .empty{padding:14px;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted);text-align:center;background:#f8fafc}
+    .totals{
+      display:grid;grid-template-columns:1fr 1fr;gap:12px;
+    }
+    .total-box{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .total-box .num{font-size:1.28rem;font-weight:800;margin-top:4px}
+    .footer-actions{position:sticky;bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+    .mono{font-variant-numeric:tabular-nums}
+    .hr{height:1px;background:var(--line);margin:12px 0}
+    .tiny{font-size:.8rem;color:var(--muted)}
+    .pill{display:inline-block;padding:5px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;font-size:.78rem;font-weight:700}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+    .danger-link{background:none;border:none;color:var(--danger);padding:0;font-weight:700;cursor:pointer}
+    @media print {
+      body{background:#fff}
+      .hero,.footer-actions,.no-print,.toolbar,.danger-link{display:none !important}
+      .wrap{max-width:none;padding:0}
+      .card{box-shadow:none;border:1px solid #d1d5db;break-inside:avoid}
+      .print-title{display:block !important}
+    }
+    .print-title{display:none;margin:0 0 16px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>Relevé de chantier ECE</h1>
+      <p>Simple, rapide, enregistrable sur iPhone. Les ouvriers et références produits restent mémorisés sur l’appareil.</p>
+    </div>
+
+    <h1 class="print-title">ECE Électricité Charron Emery — Relevé de chantier</h1>
+
+    <div class="grid">
+      <section class="card">
+        <div class="section-title">
+          <h2>Fiche chantier</h2>
+          <span class="pill">Version mobile iPhone</span>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="companyName">Entreprise</label>
+            <input id="companyName" value="ECE Électricité Charron Emery" />
+          </div>
+          <div>
+            <label for="clientName">Nom du client</label>
+            <input id="clientName" placeholder="Ex. M. Martin" />
+          </div>
+        </div>
+        <div class="row two" style="margin-top:12px;">
+          <div>
+            <label for="recordDate">Date</label>
+            <input id="recordDate" type="date" />
+          </div>
+          <div>
+            <label for="siteLabel">Nom du chantier (optionnel)</label>
+            <input id="siteLabel" placeholder="Ex. Rénovation cuisine" />
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>Temps par ouvrier</h2>
+            <div class="sub">Tu choisis l’ouvrier enregistré et tu notes juste le temps total.</div>
+          </div>
+        </div>
+        <div class="row two">
+          <div>
+            <label for="workerSelect">Ouvrier</label>
+            <select id="workerSelect"></select>
+          </div>
+          <div>
+            <label for="workerTime">Temps</label>
+            <input id="workerTime" placeholder="Ex. 8h50" />
+          </div>
+        </div>
+        <div class="toolbar" style="margin-top:12px;">
+          <button class="btn accent" id="addWorkerTimeBtn">Ajouter le temps</button>
+        </div>
+        <div class="hr"></div>
+        <div class="row two">
+          <div>
+            <label for="newWorker">Ajouter un ouvrier au catalogue</label>
+            <input id="newWorker" placeholder="Ex. Jimmy" />
+          </div>
+          <div style="display:flex;align-items:end;">
+            <button class="btn secondary" id="saveWorkerBtn">Enregistrer l’ouvrier</button>
+          </div>
+        </div>
+        <div class="chips" id="workerCatalog" style="margin-top:12px;"></div>
+        <div class="hr"></div>
+        <div id="workerEntries" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <div>
+            <h2>Références produits</h2>
+            <div class="sub">Les références déjà créées restent enregistrées pour les prochains relevés.</div>
+          </div>
+        </div>
+        <div class="row three">
+          <div>
+            <label for="productSelect">Référence / produit</label>
+            <select id="productSelect"></select>
+          </div>
+          <div>
+            <label for="productQty">Quantité</label>
+            <input id="productQty" type="number" min="0" step="1" placeholder="Ex. 2" />
+          </div>
+          <div style="display:flex;align-items:end;">
+            <button class="btn accent" id="addProductBtn">Ajouter le produit</button>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="row three">
+          <div>
+            <label for="newProductRef">Référence</label>
+            <input id="newProductRef" placeholder="Ex. 069651" />
+          </div>
+          <div>
+            <label for="newProductName">Désignation</label>
+            <input id="newProductName" placeholder="Ex. Boîtier Plexo Legrand simple" />
+          </div>
+          <div style="display:flex;align-items:end;">
+            <button class="btn secondary" id="saveProductBtn">Enregistrer au catalogue</button>
+          </div>
+        </div>
+        <div class="chips" id="productCatalog" style="margin-top:12px;"></div>
+        <div class="hr"></div>
+        <div id="productEntries" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">
+          <h2>Récapitulatif</h2>
+        </div>
+        <div class="totals">
+          <div class="total-box">
+            <div class="muted">Total heures</div>
+            <div id="totalTimeDisplay" class="num mono">0h00</div>
+          </div>
+          <div class="total-box">
+            <div class="muted">Total produits</div>
+            <div id="totalProductsDisplay" class="num mono">0</div>
+          </div>
+        </div>
+        <div class="hr"></div>
+        <div class="tiny">Astuce iPhone : ouvre le fichier dans Safari puis <strong>Partager → Sur l’écran d’accueil</strong> pour l’utiliser comme une app.</div>
+        <div class="toolbar" style="margin-top:12px;">
+          <button class="btn ok" id="printBtn">Imprimer / PDF</button>
+          <button class="btn secondary" id="exportBtn">Sauvegarder les données</button>
+          <button class="btn secondary" id="importBtn">Restaurer les données</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+          <button class="btn danger" id="resetCurrentBtn">Vider le relevé du jour</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="footer-actions no-print">
+      <button class="btn accent" id="quickSaveBtn">Sauvegarde locale</button>
+      <button class="btn" id="newSheetBtn">Nouvelle fiche</button>
+    </div>
+  </div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const KEYS = {
+    workers: 'ece_workers_v1',
+    products: 'ece_products_v1',
+    current: 'ece_current_sheet_v1'
+  };
+
+  const defaultWorkers = ['Jimmy'];
+  const defaultProducts = [
+    { ref: '069651', name: 'Boîtier Plexo Legrand simple' },
+    { ref: 'WAGO-221', name: 'Connecteur Wago 221' }
+  ];
+
+  let workers = load(KEYS.workers, defaultWorkers);
+  let products = load(KEYS.products, defaultProducts);
+  let state = load(KEYS.current, {
+    companyName: 'ECE Électricité Charron Emery',
+    clientName: '',
+    recordDate: todayISO(),
+    siteLabel: '',
+    workerEntries: [],
+    productEntries: []
+  });
+
+  function load(key, fallback){
+    try {
+      const v = localStorage.getItem(key);
+      return v ? JSON.parse(v) : fallback;
+    } catch { return fallback; }
+  }
+
+  function saveAll(){
+    localStorage.setItem(KEYS.workers, JSON.stringify(workers));
+    localStorage.setItem(KEYS.products, JSON.stringify(products));
+    captureForm();
+    localStorage.setItem(KEYS.current, JSON.stringify(state));
+  }
+
+  function todayISO(){
+    const d = new Date();
+    const tz = d.getTimezoneOffset() * 60000;
+    return new Date(d - tz).toISOString().slice(0,10);
+  }
+
+  function captureForm(){
+    state.companyName = $('companyName').value.trim();
+    state.clientName = $('clientName').value.trim();
+    state.recordDate = $('recordDate').value || todayISO();
+    state.siteLabel = $('siteLabel').value.trim();
+  }
+
+  function hydrateForm(){
+    $('companyName').value = state.companyName || 'ECE Électricité Charron Emery';
+    $('clientName').value = state.clientName || '';
+    $('recordDate').value = state.recordDate || todayISO();
+    $('siteLabel').value = state.siteLabel || '';
+  }
+
+  function renderWorkers(){
+    const sel = $('workerSelect');
+    sel.innerHTML = workers.length
+      ? workers.map(w => `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`).join('')
+      : '<option value="">Aucun ouvrier</option>';
+
+    $('workerCatalog').innerHTML = workers.length
+      ? workers.map((w, i) => `<span class="chip">${escapeHtml(w)} <button class="danger-link" onclick="app.removeWorker(${i})">×</button></span>`).join('')
+      : '<div class="empty">Aucun ouvrier enregistré.</div>';
+  }
+
+  function renderProducts(){
+    const sel = $('productSelect');
+    sel.innerHTML = products.length
+      ? products.map((p, i) => `<option value="${i}">${escapeHtml(p.ref)} — ${escapeHtml(p.name)}</option>`).join('')
+      : '<option value="">Aucune référence</option>';
+
+    $('productCatalog').innerHTML = products.length
+      ? products.map((p, i) => `<span class="chip">${escapeHtml(p.ref)} — ${escapeHtml(p.name)} <button class="danger-link" onclick="app.removeProduct(${i})">×</button></span>`).join('')
+      : '<div class="empty">Aucune référence enregistrée.</div>';
+  }
+
+  function renderEntries(){
+    const w = $('workerEntries');
+    const p = $('productEntries');
+
+    w.innerHTML = state.workerEntries.length ? state.workerEntries.map((e, i) => `
+      <div class="item">
+        <div class="item-top">
+          <div>
+            <strong>${escapeHtml(e.worker)}</strong>
+            <div class="muted">Temps saisi</div>
+          </div>
+          <div class="right">
+            <strong class="mono">${escapeHtml(e.time)}</strong><br>
+            <button class="danger-link" onclick="app.removeWorkerEntry(${i})">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    `).join('') : '<div class="empty">Aucun temps ajouté pour le moment.</div>';
+
+    p.innerHTML = state.productEntries.length ? state.productEntries.map((e, i) => `
+      <div class="item">
+        <div class="item-top">
+          <div>
+            <strong>${escapeHtml(e.ref)}</strong>
+            <div class="muted">${escapeHtml(e.name)}</div>
+          </div>
+          <div class="right">
+            <strong class="mono">Qté ${escapeHtml(String(e.qty))}</strong><br>
+            <button class="danger-link" onclick="app.removeProductEntry(${i})">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    `).join('') : '<div class="empty">Aucun produit ajouté pour le moment.</div>';
+
+    $('totalTimeDisplay').textContent = formatMinutes(totalMinutes());
+    $('totalProductsDisplay').textContent = state.productEntries.reduce((s,e)=>s+(Number(e.qty)||0),0);
+  }
+
+  function totalMinutes(){
+    return state.workerEntries.reduce((sum, e) => sum + parseTimeToMinutes(e.time), 0);
+  }
+
+  function parseTimeToMinutes(text){
+    if(!text) return 0;
+    const raw = String(text).trim().toLowerCase().replace(',', '.');
+    const hm = raw.match(/^(\d{1,2})\s*h\s*(\d{1,2})?$/);
+    if(hm){
+      return (parseInt(hm[1],10)||0)*60 + (parseInt(hm[2]||'0',10)||0);
+    }
+    const colon = raw.match(/^(\d{1,2})[:h](\d{1,2})$/);
+    if(colon){
+      return (parseInt(colon[1],10)||0)*60 + (parseInt(colon[2],10)||0);
+    }
+    const decimal = raw.match(/^(\d{1,2})[.]?(\d{0,2})$/);
+    if(decimal && raw.includes('.')){
+      const h = parseInt(decimal[1],10)||0;
+      const frac = Number('0.' + (decimal[2] || '0'));
+      return Math.round((h + frac) * 60);
+    }
+    const plainHours = raw.match(/^\d{1,2}$/);
+    if(plainHours){ return parseInt(raw,10)*60; }
+    return 0;
+  }
+
+  function formatMinutes(min){
+    const h = Math.floor(min/60);
+    const m = min%60;
+    return `${h}h${String(m).padStart(2,'0')}`;
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;')
+      .replaceAll("'",'&#039;');
+  }
+
+  function addWorker(){
+    const name = $('newWorker').value.trim();
+    if(!name) return alert('Entre un nom d’ouvrier.');
+    if(workers.some(w => w.toLowerCase() === name.toLowerCase())) return alert('Cet ouvrier existe déjà.');
+    workers.push(name);
+    $('newWorker').value = '';
+    renderWorkers(); saveAll();
+  }
+
+  function addWorkerTime(){
+    const worker = $('workerSelect').value;
+    const time = $('workerTime').value.trim();
+    if(!worker) return alert('Choisis un ouvrier.');
+    if(!time) return alert('Entre un temps.');
+    state.workerEntries.push({ worker, time });
+    $('workerTime').value = '';
+    renderEntries(); saveAll();
+  }
+
+  function addProduct(){
+    const idx = $('productSelect').value;
+    const qty = Number($('productQty').value);
+    if(idx === '' || !products[idx]) return alert('Choisis une référence.');
+    if(!qty || qty < 0) return alert('Entre une quantité valide.');
+    const p = products[idx];
+    state.productEntries.push({ ref: p.ref, name: p.name, qty });
+    $('productQty').value = '';
+    renderEntries(); saveAll();
+  }
+
+  function saveProduct(){
+    const ref = $('newProductRef').value.trim();
+    const name = $('newProductName').value.trim();
+    if(!ref || !name) return alert('Entre une référence et une désignation.');
+    if(products.some(p => p.ref.toLowerCase() === ref.toLowerCase())) return alert('Cette référence existe déjà.');
+    products.push({ ref, name });
+    $('newProductRef').value = '';
+    $('newProductName').value = '';
+    renderProducts(); saveAll();
+  }
+
+  function resetCurrentSheet(){
+    if(!confirm('Vider le relevé actuel ? Les catalogues ouvriers et produits seront conservés.')) return;
+    state = {
+      companyName: $('companyName').value.trim() || 'ECE Électricité Charron Emery',
+      clientName: '',
+      recordDate: todayISO(),
+      siteLabel: '',
+      workerEntries: [],
+      productEntries: []
+    };
+    hydrateForm(); renderEntries(); saveAll();
+  }
+
+  function exportData(){
+    captureForm();
+    const bundle = {
+      exportedAt: new Date().toISOString(),
+      workers, products, currentSheet: state
+    };
+    const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ece-sauvegarde-${todayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
+  function importData(file){
+    const reader = new FileReader();
+    reader.onload = () => {
+      try{
+        const data = JSON.parse(reader.result);
+        workers = Array.isArray(data.workers) ? data.workers : workers;
+        products = Array.isArray(data.products) ? data.products : products;
+        if(data.currentSheet) state = data.currentSheet;
+        hydrateForm(); renderWorkers(); renderProducts(); renderEntries(); saveAll();
+        alert('Sauvegarde restaurée.');
+      }catch(err){
+        alert('Fichier de sauvegarde invalide.');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  $('saveWorkerBtn').addEventListener('click', addWorker);
+  $('addWorkerTimeBtn').addEventListener('click', addWorkerTime);
+  $('saveProductBtn').addEventListener('click', saveProduct);
+  $('addProductBtn').addEventListener('click', addProduct);
+  $('printBtn').addEventListener('click', () => { saveAll(); window.print(); });
+  $('exportBtn').addEventListener('click', exportData);
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', (e) => e.target.files[0] && importData(e.target.files[0]));
+  $('resetCurrentBtn').addEventListener('click', resetCurrentSheet);
+  $('quickSaveBtn').addEventListener('click', () => { saveAll(); alert('Données sauvegardées sur cet iPhone.'); });
+  $('newSheetBtn').addEventListener('click', resetCurrentSheet);
+
+  ['companyName','clientName','recordDate','siteLabel'].forEach(id => {
+    $(id).addEventListener('input', saveAll);
+    $(id).addEventListener('change', saveAll);
+  });
+
+  window.app = {
+    removeWorker(index){
+      if(!confirm('Supprimer cet ouvrier du catalogue ?')) return;
+      workers.splice(index,1); renderWorkers(); saveAll();
+    },
+    removeProduct(index){
+      if(!confirm('Supprimer cette référence du catalogue ?')) return;
+      products.splice(index,1); renderProducts(); saveAll();
+    },
+    removeWorkerEntry(index){
+      state.workerEntries.splice(index,1); renderEntries(); saveAll();
+    },
+    removeProductEntry(index){
+      state.productEntries.splice(index,1); renderEntries(); saveAll();
+    }
+  };
+
+  hydrateForm();
+  renderWorkers();
+  renderProducts();
+  renderEntries();
+  saveAll();
+})();
+</script>
+</body>
+</html>
